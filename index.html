@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Kronenburg · Wiener Küche auf höchstem Niveau</title>
+  <meta name="description" content="Restaurant Kronenburg – gehobene Wiener Küche, 2 Hauben, Private Dining, Weinbegleitung. Reservierung: +43 1 317 48 90" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --burgundy:     #6B1425;
+      --burgundy-dk:  #4A0D19;
+      --burgundy-lt:  #8B2035;
+      --gold:         #C9A84C;
+      --gold-lt:      #DFC278;
+      --gold-dk:      #A07830;
+      --wood:         #1E0F08;
+      --wood-lt:      #2C1810;
+      --cream:        #F5F0E8;
+      --cream-dk:     #EDE6D6;
+      --ivory:        #FAF7F2;
+      --text:         #2C1810;
+      --text-lt:      #5C4035;
+      --text-inv:     #F5F0E8;
+      --glass-bg:     rgba(30, 15, 8, 0.55);
+      --glass-border: rgba(201, 168, 76, 0.25);
+      --section-gap:  120px;
+      --radius-sm:    8px;
+      --radius-md:    16px;
+      --radius-lg:    24px;
+      --transition:   0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--wood);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    ::selection { background: var(--gold); color: var(--wood); }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--wood-lt); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dk); border-radius: 3px; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .section-desc {
+      color: rgba(245, 240, 232, 0.65);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 560px;
+      margin-top: 16px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dk) 100%);
+      color: var(--wood);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 30px;
+      background: transparent;
+      color: var(--cream);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 240, 232, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 76, 0.08);
+    }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(20, 10, 5, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(201, 168, 76, 0.15);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .nav-ornament {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .nav-ornament span {
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.75);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve {
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--wood);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    .nav-reserve:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.4);
+    }
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cream);
+      transition: var(--transition);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: heroZoom 18s ease-out forwards;
+      transform-origin: center center;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.12); }
+      to   { transform: scale(1); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 5, 3, 0.75) 0%,
+        rgba(74, 13, 25, 0.45) 50%,
+        rgba(20, 5, 3, 0.7) 100%
+      );
+      z-index: 1;
+    }
+    .hero-overlay-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(to top, var(--wood) 0%, transparent 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 0 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      border-radius: 2px;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeInDown 0.8s 0.2s both;
+    }
+    .hero-badge-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--cream);
+      animation: fadeInUp 0.9s 0.35s both;
+      max-width: 700px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-tagline {
+      margin-top: 20px;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: rgba(245, 240, 232, 0.7);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      animation: fadeInUp 0.9s 0.5s both;
+      max-width: 480px;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px 0;
+      animation: fadeInUp 0.9s 0.55s both;
+    }
+    .hero-divider span {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+    .hero-divider::before,
+    .hero-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.5));
+    }
+    .hero-divider::after { background: linear-gradient(to left, transparent, rgba(201, 168, 76, 0.5)); }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeInUp 0.9s 0.65s both;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      padding: 0 24px;
+    }
+    .hero-stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      animation: fadeInUp 1s 0.8s both;
+    }
+    .hero-stat {
+      padding: 24px 28px;
+      background: rgba(20, 10, 5, 0.55);
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.55);
+      margin-top: 6px;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-section {
+      padding: 20px 0;
+      background: linear-gradient(90deg, var(--burgundy-dk), var(--burgundy), var(--burgundy-dk));
+      border-top: 1px solid rgba(201, 168, 76, 0.2);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.85);
+      flex-shrink: 0;
+    }
+    .marquee-item .dot {
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ===== ABOUT / PHILOSOPHY ===== */
+    #about {
+      padding: var(--section-gap) 0;
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+      height: 580px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 78%;
+      height: 78%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    .about-img-secondary {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 55%;
+      height: 52%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 4px solid var(--wood);
+    }
+    .about-accent {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: var(--burgundy);
+      border: 2px solid rgba(201, 168, 76, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      z-index: 2;
+    }
+    .about-text { display: flex; flex-direction: column; gap: 24px; }
+    .about-awards {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .award-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: var(--radius-sm);
+    }
+    .award-icon {
+      font-size: 1.4rem;
+    }
+    .award-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .award-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .award-desc {
+      font-size: 0.68rem;
+      color: rgba(245, 240, 232, 0.5);
+      margin-top: 2px;
+    }
+    .about-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(245, 240, 232, 0.8);
+      line-height: 1.7;
+    }
+
+    /* ===== MENU ===== */
+    #menu {
+      padding: var(--section-gap) 0;
+      background: linear-gradient(180deg, var(--wood) 0%, #120808 50%, var(--wood) 100%);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .menu-header .section-label { justify-content: center; }
+    .menu-header .section-desc { margin: 16px auto 0; }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .menu-tab {
+      padding: 12px 28px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      color: rgba(245, 240, 232, 0.55);
+      background: transparent;
+      border: none;
+      color: rgba(245, 240, 232, 0.55);
+      font-family: 'Inter', sans-serif;
+    }
+    .menu-tab.active,
+    .menu-tab:hover {
+      background: var(--gold);
+      color: var(--wood);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .menu-card {
+      background: rgba(44, 24, 16, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 168, 76, 0.3);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+    }
+    .menu-card:hover::before { opacity: 1; }
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.3;
+    }
+    .menu-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: rgba(245, 240, 232, 0.5);
+      line-height: 1.7;
+    }
+    .menu-card-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 2px;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .menu-footer {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .menu-price-note {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: rgba(245, 240, 232, 0.35);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery {
+      padding: var(--section-gap) 0;
+    }
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 12px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; }
+    .gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; }
+    .gallery-item:nth-child(4) { grid-column: 6 / 10; grid-row: 2 / 3; }
+    .gallery-item:nth-child(5) { grid-column: 10 / 13; grid-row: 2 / 3; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 20px 16px;
+      background: linear-gradient(to top, rgba(20, 5, 3, 0.85) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-label { opacity: 1; }
+    .gallery-label span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===== CHEF ===== */
+    #chef {
+      padding: var(--section-gap) 0;
+      background: var(--burgundy-dk);
+      position: relative;
+      overflow: hidden;
+    }
+    #chef::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(107, 20, 37, 0.6) 0%, transparent 70%);
+    }
+    .chef-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .chef-image-wrap {
+      position: relative;
+    }
+    .chef-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    .chef-frame {
+      position: absolute;
+      inset: -12px;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: calc(var(--radius-md) + 6px);
+      pointer-events: none;
+    }
+    .chef-signature {
+      position: absolute;
+      bottom: 24px;
+      right: -20px;
+      padding: 16px 20px;
+      background: rgba(20, 10, 5, 0.9);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(10px);
+    }
+    .chef-sig-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .chef-sig-title {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-top: 3px;
+    }
+    .chef-text { display: flex; flex-direction: column; gap: 24px; }
+    .chef-bio {
+      font-size: 0.95rem;
+      color: rgba(245, 240, 232, 0.68);
+      line-height: 1.85;
+    }
+    .chef-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .chef-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(245, 240, 232, 0.05);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    .chef-highlight-icon { font-size: 1.2rem; }
+    .chef-highlight-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(245, 240, 232, 0.8);
+      line-height: 1.4;
+    }
+    .chef-highlight-sub {
+      font-size: 0.68rem;
+      color: rgba(245, 240, 232, 0.4);
+      margin-top: 2px;
+    }
+
+    /* ===== RESERVATION ===== */
+    #reservierung {
+      padding: var(--section-gap) 0;
+      background: var(--wood);
+    }
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .reservation-info { display: flex; flex-direction: column; gap: 32px; }
+    .info-block { display: flex; flex-direction: column; gap: 16px; }
+    .info-block-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: rgba(245, 240, 232, 0.7);
+      font-size: 0.9rem;
+    }
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .reservation-form-wrap {
+      background: rgba(44, 24, 16, 0.5);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      backdrop-filter: blur(12px);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.55);
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: rgba(20, 10, 5, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      width: 100%;
+      outline: none;
+    }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(245, 240, 232, 0.25); }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(201, 168, 76, 0.5);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08);
+    }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-note {
+      font-size: 0.72rem;
+      color: rgba(245, 240, 232, 0.35);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dk) 100%);
+      color: var(--wood);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201, 168, 76, 0.4);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+    }
+    .form-success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .form-success-text { font-size: 0.9rem; color: rgba(245, 240, 232, 0.6); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--wood-lt);
+      border-top: 1px solid rgba(201, 168, 76, 0.12);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand {}
+    .footer-brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+    .footer-brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .footer-brand-desc {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: rgba(245, 240, 232, 0.45);
+      line-height: 1.7;
+    }
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(245, 240, 232, 0.5);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .footer-contact-icon { font-size: 0.9rem; }
+    .footer-contact-text {
+      font-size: 0.82rem;
+      color: rgba(245, 240, 232, 0.5);
+      line-height: 1.5;
+    }
+    .footer-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(245, 240, 232, 0.5);
+      gap: 12px;
+    }
+    .footer-hour-day { color: rgba(245, 240, 232, 0.35); font-size: 0.72rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(245, 240, 232, 0.3);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 0.72rem;
+      color: rgba(245, 240, 232, 0.3);
+      transition: color 0.3s;
+    }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(20, 10, 5, 0.97);
+      backdrop-filter: blur(20px);
+      padding: 32px 24px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 20px; }
+    .mobile-menu a {
+      font-size: 1rem;
+      color: rgba(245, 240, 232, 0.75);
+      letter-spacing: 0.05em;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid, .chef-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-images { height: 400px; }
+      .chef-image { aspect-ratio: 16/9; }
+      .chef-signature { right: 20px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .gallery-item { height: 220px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .reservation-grid { grid-template-columns: 1fr; gap: 48px; }
+      .reservation-info { display: none; }
+    }
+    @media (max-width: 768px) {
+      :root { --section-gap: 80px; }
+      .nav-links { display: none; }
+      .nav-reserve { display: none; }
+      .nav-burger { display: flex; }
+      .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .menu-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .gallery-grid { display: flex; flex-direction: column; }
+      .gallery-item { height: 240px; }
+      .chef-highlights { grid-template-columns: 1fr; }
+      .reservation-form-wrap { padding: 28px; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.5rem; }
+      .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .hero-stat-num { font-size: 1.5rem; }
+      .about-images { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-ornament">
+          <span></span>
+          <div style="font-size:0.6rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;">✦</div>
+          <span></span>
+        </div>
+        <div class="nav-logo-main">Kronenburg</div>
+        <div class="nav-logo-sub">Wiener Küche · Wien</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Philosophie</a></li>
+        <li><a href="#menu">Speisekarte</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#chef">Küchenchef</a></li>
+        <li><a href="#reservierung">Kontakt</a></li>
+      </ul>
+      <a href="#reservierung" class="nav-reserve">Tisch reservieren</a>
+      <div class="nav-burger" id="burger" onclick="toggleMenu()" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">Philosophie</a>
+    <a href="#menu" onclick="toggleMenu()">Speisekarte</a>
+    <a href="#gallery" onclick="toggleMenu()">Galerie</a>
+    <a href="#chef" onclick="toggleMenu()">Küchenchef</a>
+    <a href="#reservierung" onclick="toggleMenu()">Tisch reservieren →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="01-hero-interior.webp" alt="Restaurant Kronenburg – eleganter Hauptsaal" loading="eager" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-bottom"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Haubenrestaurant · Wien · Seit 1987
+        <div class="hero-badge-dot"></div>
+      </div>
+      <h1 class="hero-title">Restaurant<br /><em>Kronenburg</em></h1>
+      <p class="hero-tagline">Wo Tradition zur Kunst wird — gehobene Wiener Küche in unvergleichlicher Atmosphäre.</p>
+      <div class="hero-divider">
+        <span>Nouvelle Cuisine Viennoise</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#reservierung" class="btn-primary"><span>Tisch reservieren</span></a>
+        <a href="#menu" class="btn-outline">Zur Speisekarte</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="hero-stat">
+          <div class="hero-stat-num">37</div>
+          <div class="hero-stat-label">Jahre Leidenschaft</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">65</div>
+          <div class="hero-stat-label">Gedecke</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2</div>
+          <div class="hero-stat-label">Hauben · 15 Punkte</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">280+</div>
+          <div class="hero-stat-label">Weinsorten</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee">
+      <div class="marquee-item">Saisonale Küche<span class="dot"></span></div>
+      <div class="marquee-item">Weinbegleitung<span class="dot"></span></div>
+      <div class="marquee-item">Degustationsmenü<span class="dot"></span></div>
+      <div class="marquee-item">Private Dining<span class="dot"></span></div>
+      <div class="marquee-item">Hauben-Küche<span class="dot"></span></div>
+      <div class="marquee-item">Österreichische Klassiker<span class="dot"></span></div>
+      <div class="marquee-item">Tischreservierung<span class="dot"></span></div>
+      <div class="marquee-item">Fine Dining<span class="dot"></span></div>
+      <div class="marquee-item">Nouvelle Viennoise<span class="dot"></span></div>
+      <div class="marquee-item">Saisonale Küche<span class="dot"></span></div>
+      <div class="marquee-item">Weinbegleitung<span class="dot"></span></div>
+      <div class="marquee-item">Degustationsmenü<span class="dot"></span></div>
+      <div class="marquee-item">Private Dining<span class="dot"></span></div>
+      <div class="marquee-item">Hauben-Küche<span class="dot"></span></div>
+      <div class="marquee-item">Österreichische Klassiker<span class="dot"></span></div>
+      <div class="marquee-item">Tischreservierung<span class="dot"></span></div>
+      <div class="marquee-item">Fine Dining<span class="dot"></span></div>
+      <div class="marquee-item">Nouvelle Viennoise<span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT / PHILOSOPHY -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images reveal">
+          <img class="about-img-main" src="02-interior-bar.webp" alt="Gemütliche Atmosphäre im Kronenburg" />
+          <img class="about-img-secondary" src="04-dish-goulash.webp" alt="Signature Dish – Wiener Gulasch" />
+          <div class="about-accent">K</div>
+        </div>
+        <div class="about-text">
+          <div class="reveal">
+            <div class="section-label">Unsere Philosophie</div>
+            <h2 class="section-title">Wiener Seele<br />auf dem <em>Teller</em></h2>
+            <p class="section-desc">
+              Im Herzen des 9. Bezirks verbinden wir seit 1987 die reiche Tradition der Wiener Küche mit zeitgenössischer Raffinesse. Jedes Gericht erzählt eine Geschichte — von österreichischen Märkten, von Generationen handwerklichen Könnens, von echter Leidenschaft.
+            </p>
+          </div>
+          <div class="about-quote reveal reveal-delay-1">
+            „Kochen ist die Kunst, das Einfache in etwas Unvergessliches zu verwandeln — und Wien liefert uns täglich die Inspiration."
+          </div>
+          <div class="about-awards reveal reveal-delay-2">
+            <div class="award-badge">
+              <div class="award-icon">🏆</div>
+              <div class="award-info">
+                <div class="award-name">2 Hauben</div>
+                <div class="award-desc">Gault&Millau Österreich</div>
+              </div>
+            </div>
+            <div class="award-badge">
+              <div class="award-icon">⭐</div>
+              <div class="award-info">
+                <div class="award-name">15 Punkte</div>
+                <div class="award-desc">Ausgezeichnete Küche</div>
+              </div>
+            </div>
+            <div class="award-badge">
+              <div class="award-icon">🍷</div>
+              <div class="award-info">
+                <div class="award-name">Weinkarte</div>
+                <div class="award-desc">280+ Positionen</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <a href="#reservierung" class="btn-primary"><span>Jetzt reservieren</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <div class="section-label">Unsere Speisekarte</div>
+        <h2 class="section-title">Saisonale <em>Gaumenfreuden</em></h2>
+        <p class="section-desc">Frische Zutaten vom Wiener Naschmarkt und aus der Umgebung — täglich neu komponiert von unserem Küchenchef.</p>
+      </div>
+      <div class="menu-tabs reveal reveal-delay-1">
+        <button class="menu-tab active" onclick="switchTab(this,'vorspeisen')">Vorspeisen</button>
+        <button class="menu-tab" onclick="switchTab(this,'hauptspeisen')">Hauptspeisen</button>
+        <button class="menu-tab" onclick="switchTab(this,'desserts')">Desserts</button>
+      </div>
+
+      <!-- VORSPEISEN -->
+      <div class="menu-panel active" id="vorspeisen">
+        <div class="menu-grid">
+          <div class="menu-card reveal">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Gebeizter Saibling<br />mit Meerrettichschaum</div>
+              <div class="menu-card-price">€ 22</div>
+            </div>
+            <p class="menu-card-desc">Zart gebeizter österreichischer Saibling, luftiger Meerrettichschaum, Forellenkaviar, Radieschen-Espuma und Dillöl.</p>
+            <span class="menu-card-tag">Fisch · Saisonal</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Gänseleberpastete<br />mit Brioche</div>
+              <div class="menu-card-price">€ 26</div>
+            </div>
+            <p class="menu-card-desc">Hausgemachte Gänseleberpastete, getoastetes Brioche, Zwetschkenconfit mit Gewürznelken und Balsamico-Reduktion.</p>
+            <span class="menu-card-tag">Klassiker · Preisgekrönt</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Kürbiscremesuppe<br />mit Trüffelöl</div>
+              <div class="menu-card-price">€ 14</div>
+            </div>
+            <p class="menu-card-desc">Samtiges Kürbisvelouté vom steirischen Butternut, schwarzes Trüffelöl, Kürbiskernpesto und geröstete Pinienkerne.</p>
+            <span class="menu-card-tag">Vegetarisch · Herbst</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HAUPTSPEISEN -->
+      <div class="menu-panel" id="hauptspeisen">
+        <div class="menu-grid">
+          <div class="menu-card reveal">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Tafelspitz vom<br />Biobauern</div>
+              <div class="menu-card-price">€ 38</div>
+            </div>
+            <p class="menu-card-desc">Klassischer Wiener Tafelspitz, frischer Semmelkren, knuspriger Rösti und Schnittlauchsauce — traditionell und unverändert.</p>
+            <span class="menu-card-tag">Signature · Klassiker</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Wiener Kalbsschnitzel<br />Natur</div>
+              <div class="menu-card-price">€ 34</div>
+            </div>
+            <p class="menu-card-desc">Handgeklopftes Kalbsschnitzel in goldener Panade, warmer Erdäpfelsalat mit Speck, Preiselbeeren und Zitronenbutter.</p>
+            <span class="menu-card-tag">Ikone · Weinkempfehlung</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Rehrücken im<br />Waldkräutermantel</div>
+              <div class="menu-card-price">€ 42</div>
+            </div>
+            <p class="menu-card-desc">Zarter Rehrücken aus der Steiermark, Wildkräuter-Kruste, Rotkrautconfit, Serviettenknödel und Preiselbeerjus.</p>
+            <span class="menu-card-tag">Wild · Herbst/Winter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-panel" id="desserts">
+        <div class="menu-grid">
+          <div class="menu-card reveal">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Kaiserschmarrn<br />mit Zwetschkenröster</div>
+              <div class="menu-card-price">€ 14</div>
+            </div>
+            <p class="menu-card-desc">Fluffiger Kaiserschmarrn mit Rosinen und Mandeln, hausgemachter Zwetschkenröster und frisch geschlagene Sahne.</p>
+            <span class="menu-card-tag">Wiener Klassiker</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Warmer Topfenstrudel<br />mit Vanillesauce</div>
+              <div class="menu-card-price">€ 12</div>
+            </div>
+            <p class="menu-card-desc">Hauchdünner Strudelteig, cremige Topfenfüllung mit Vanille und Zitrone, Bourbon-Vanillesauce und Marillenmarmelade.</p>
+            <span class="menu-card-tag">Hausgemacht · Täglich frisch</span>
+          </div>
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-top">
+              <div class="menu-card-name">Schokoladetarte<br />mit Salzkaramelleis</div>
+              <div class="menu-card-price">€ 13</div>
+            </div>
+            <p class="menu-card-desc">Warme dunkle Schokoladetarte mit flüssigem Kern, hausgemachtes Salzkaramelleis und Kakao-Tuile.</p>
+            <span class="menu-card-tag">Chocolatier · Bestseller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-footer reveal">
+        <a href="#reservierung" class="btn-primary"><span>Vollständige Speisekarte auf Anfrage</span></a>
+        <p class="menu-price-note">Alle Preise in Euro inkl. MwSt. · Informationen zu Allergenen auf Anfrage beim Service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <div class="section-label reveal">Einblicke</div>
+          <h2 class="section-title reveal reveal-delay-1">Atmosphäre &<br /><em>Momente</em></h2>
+        </div>
+        <p class="section-desc reveal reveal-delay-2" style="max-width:320px;">Erleben Sie die unverwechselbare Stimmung des Kronenburg — warmes Licht, elegante Tische, unvergessliche Abende.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img src="01-hero-interior.webp" alt="Hauptsaal am Abend" loading="lazy" />
+          <div class="gallery-label"><span>Hauptsaal · Abendservice</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img src="06-evening-atmosphere.webp" alt="Abendatmosphäre" loading="lazy" />
+          <div class="gallery-label"><span>Abendatmosphäre</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img src="05-dining-wine.webp" alt="Weinbegleitung" loading="lazy" />
+          <div class="gallery-label"><span>Weinbegleitung · Sommelier</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3">
+          <img src="02-interior-bar.webp" alt="Bar & Weinbar" loading="lazy" />
+          <div class="gallery-label"><span>Weinbar · Lounge</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-4">
+          <img src="03-service-schnitzel.webp" alt="Tischservice" loading="lazy" />
+          <div class="gallery-label"><span>Tischservice · Gastfreundschaft</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEF -->
+  <section id="chef">
+    <div class="container">
+      <div class="chef-grid">
+        <div class="chef-image-wrap reveal">
+          <img class="chef-image" src="03-service-schnitzel.webp" alt="Unser Team bei der Arbeit" loading="lazy" />
+          <div class="chef-frame"></div>
+          <div class="chef-signature">
+            <div class="chef-sig-name">Mag. Thomas Kronauer</div>
+            <div class="chef-sig-title">Küchenchef & Inhaber</div>
+          </div>
+        </div>
+        <div class="chef-text">
+          <div class="reveal">
+            <div class="section-label">Küchenchef</div>
+            <h2 class="section-title">Meisterschaft<br />trifft <em>Herz</em></h2>
+          </div>
+          <p class="chef-bio reveal reveal-delay-1">
+            Thomas Kronauer, geboren in Wien, verbrachte seine Lehrjahre in den Küchen von Paris, Lyon und Zürich — bevor er 1987 in die Heimatstadt zurückkehrte und das Kronenburg gründete. Sein Credo: Die Seele der Wiener Küche bewahren und sie behutsam in die Gegenwart führen.
+          </p>
+          <p class="chef-bio reveal reveal-delay-1">
+            Jedes Gericht im Kronenburg trägt seine Handschrift: Respekt vor den Zutaten, technische Präzision und eine tiefe Verbundenheit mit dem Wiener Geschmack, der weit über bloße Tradition hinausgeht.
+          </p>
+          <div class="chef-highlights reveal reveal-delay-2">
+            <div class="chef-highlight">
+              <div class="chef-highlight-icon">🎓</div>
+              <div>
+                <div class="chef-highlight-label">Ausbildung in Paris</div>
+                <div class="chef-highlight-sub">École de Gastronomie, 1978–82</div>
+              </div>
+            </div>
+            <div class="chef-highlight">
+              <div class="chef-highlight-icon">🏅</div>
+              <div>
+                <div class="chef-highlight-label">2 Hauben seit 1994</div>
+                <div class="chef-highlight-sub">Gault&Millau Österreich</div>
+              </div>
+            </div>
+            <div class="chef-highlight">
+              <div class="chef-highlight-icon">📚</div>
+              <div>
+                <div class="chef-highlight-label">Kochbuchautor</div>
+                <div class="chef-highlight-sub">„Neue Wiener Küche" (2019)</div>
+              </div>
+            </div>
+            <div class="chef-highlight">
+              <div class="chef-highlight-icon">🌱</div>
+              <div>
+                <div class="chef-highlight-label">Regionaler Fokus</div>
+                <div class="chef-highlight-sub">85 % österreichische Zutaten</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservierung">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:64px;">
+        <div class="section-label reveal" style="justify-content:center;">Tischreservierung</div>
+        <h2 class="section-title reveal reveal-delay-1">Reservieren Sie<br />Ihren <em>Abend</em></h2>
+        <p class="section-desc reveal reveal-delay-2" style="margin:16px auto 0;">Wir freuen uns auf Ihren Besuch. Für besondere Anlässe und Private Dining kontaktieren Sie uns direkt.</p>
+      </div>
+      <div class="reservation-grid">
+        <div class="reservation-info reveal">
+          <div class="info-block">
+            <div class="info-block-title">Öffnungszeiten</div>
+            <div class="info-row">
+              <div class="info-icon">🕐</div>
+              <div>
+                <strong style="color:var(--cream);">Dienstag – Samstag</strong><br />
+                <span>Mittagessen: 12:00 – 14:30</span><br />
+                <span>Abendessen: 18:00 – 23:00</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">❌</div>
+              <div>Sonntag & Montag geschlossen</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-block-title">Kontakt</div>
+            <div class="info-row">
+              <div class="info-icon">📍</div>
+              <div>Schubertgasse 14<br />1090 Wien, Österreich</div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">📞</div>
+              <div><a href="tel:+4313174890" style="color:var(--gold);">+43 1 317 48 90</a></div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">✉️</div>
+              <div><a href="mailto:reservierung@restaurant-kronenburg.at" style="color:var(--gold);">reservierung@restaurant-kronenburg.at</a></div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-block-title">Private Dining</div>
+            <div class="info-row">
+              <div class="info-icon">🎉</div>
+              <div>Exklusive Veranstaltungen für bis zu 20 Personen — Geburtstage, Firmenfeiern, Hochzeiten. Auf Anfrage.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reservation-form-wrap reveal reveal-delay-1">
+          <div id="formWrapper">
+            <h3 class="form-title">Tisch reservieren</h3>
+            <form id="reservationForm" onsubmit="submitForm(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="date">Datum *</label>
+                  <input class="form-input" type="date" id="date" name="date" required min="" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="time">Uhrzeit *</label>
+                  <select class="form-select" id="time" name="time" required>
+                    <option value="" disabled selected>Uhrzeit wählen</option>
+                    <optgroup label="Mittagessen">
+                      <option>12:00</option><option>12:30</option>
+                      <option>13:00</option><option>13:30</option>
+                    </optgroup>
+                    <optgroup label="Abendessen">
+                      <option>18:00</option><option>18:30</option>
+                      <option>19:00</option><option>19:30</option>
+                      <option>20:00</option><option>20:30</option>
+                      <option>21:00</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="guests">Personen *</label>
+                  <select class="form-select" id="guests" name="guests" required>
+                    <option value="" disabled selected>Anzahl wählen</option>
+                    <option>1 Person</option><option>2 Personen</option>
+                    <option>3 Personen</option><option>4 Personen</option>
+                    <option>5 Personen</option><option>6 Personen</option>
+                    <option>7–10 Personen</option>
+                    <option>Mehr als 10 (Gruppenanfrage)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="occasion">Anlass</label>
+                  <select class="form-select" id="occasion" name="occasion">
+                    <option value="" disabled selected>Kein besonderer</option>
+                    <option>Geburtstag</option>
+                    <option>Hochzeit / Jahrestag</option>
+                    <option>Geschäftsessen</option>
+                    <option>Romantisches Dinner</option>
+                    <option>Familienfeier</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Name *</label>
+                  <input class="form-input" type="text" id="name" name="name" placeholder="Vor- und Nachname" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Telefon *</label>
+                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="+43 …" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wishes">Besondere Wünsche</label>
+                <textarea class="form-textarea" id="wishes" name="wishes" placeholder="Allergien, Unverträglichkeiten, besondere Wünsche …"></textarea>
+              </div>
+              <p class="form-note">* Pflichtfelder. Wir bestätigen Ihre Reservierung per Telefon oder E-Mail innerhalb von 24 Stunden.</p>
+              <button type="submit" class="form-submit">Jetzt reservieren</button>
+            </form>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">✨</div>
+            <h3 class="form-success-title">Vielen Dank!</h3>
+            <p class="form-success-text">Ihre Reservierungsanfrage ist bei uns eingegangen. Wir melden uns binnen 24 Stunden zur Bestätigung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">Restaurant Kronenburg</div>
+          <div class="footer-brand-sub">Wiener Küche · Seit 1987</div>
+          <p class="footer-brand-desc">
+            Gehobene Wiener Küche in gemütlicher Atmosphäre — zwei Hauben, drei Jahrzehnte Leidenschaft und das Beste, was Österreichs Märkte zu bieten haben.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#about">Unsere Philosophie</a></li>
+            <li><a href="#menu">Speisekarte</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="#chef">Küchenchef</a></li>
+            <li><a href="#reservierung">Reservierung</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Öffnungszeiten</div>
+          <div class="footer-hours">
+            <div class="footer-hour-row">
+              <span class="footer-hour-day">Di – Sa</span>
+              <span>12:00 – 23:00</span>
+            </div>
+            <div class="footer-hour-row">
+              <span class="footer-hour-day">Küche Mi</span>
+              <span>bis 14:30 / 23:00</span>
+            </div>
+            <div class="footer-hour-row">
+              <span class="footer-hour-day">So & Mo</span>
+              <span>Ruhetag</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Kontakt</div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-icon">📍</span>
+            <span class="footer-contact-text">Schubertgasse 14<br />1090 Wien</span>
+          </div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-icon">📞</span>
+            <span class="footer-contact-text"><a href="tel:+4313174890" style="color:rgba(245,240,232,0.5);transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(245,240,232,0.5)'">+43 1 317 48 90</a></span>
+          </div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-icon">✉️</span>
+            <span class="footer-contact-text"><a href="mailto:reservierung@restaurant-kronenburg.at" style="color:rgba(245,240,232,0.5);transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(245,240,232,0.5)'">reservierung@<br/>restaurant-kronenburg.at</a></span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Restaurant Kronenburg · Alle Rechte vorbehalten</span>
+        <div class="footer-legal">
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+          <a href="#">AGB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== NAV SCROLL =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ===== MOBILE MENU =====
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobileMenu');
+      const burger = document.getElementById('burger');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+
+    // ===== REVEAL ON SCROLL =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===== MENU TABS =====
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(panelId);
+      panel.classList.add('active');
+      // re-trigger reveals
+      panel.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        void el.offsetWidth;
+        el.classList.add('visible');
+      });
+    }
+
+    // ===== HERO PARALLAX =====
+    window.addEventListener('scroll', () => {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      const scrolled = window.scrollY;
+      const heroBg = hero.querySelector('.hero-bg img');
+      if (heroBg && scrolled < hero.offsetHeight) {
+        heroBg.style.transform = `scale(1) translateY(${scrolled * 0.3}px)`;
+      }
+    }, { passive: true });
+
+    // ===== DATE MIN =====
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate() + 1).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // ===== FORM SUBMIT =====
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('formWrapper').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    // ===== SMOOTH ACTIVE NAV =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${entry.target.id}`
+              ? 'var(--gold)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
